@@ -12,7 +12,7 @@ const cut = (s: string, n = 120) => (s.length > n ? `${s.slice(0, n)}…` : s);
 
 type Mk = Omit<Check, "id">;
 
-async function runPageSpeed(url: string, strategy: "mobile" | "desktop", key: string): Promise<PageSpeed> {
+export async function runPageSpeed(url: string, strategy: "mobile" | "desktop", key: string): Promise<PageSpeed> {
   const api = new URL("https://www.googleapis.com/pagespeedonline/v5/runPagespeed");
   api.searchParams.set("url", url);
   api.searchParams.set("strategy", strategy);
